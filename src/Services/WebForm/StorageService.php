@@ -176,15 +176,16 @@ class StorageService extends Injectable
         // set subdatatables
         $this->setSubDataTableData();
         $this->executeBeforeMainEvents();
+        $this->disableForeignKeysForTempKeys();
 
         if (property_exists($object, DataTable::TABLE_KEY)) {
             $this->relationKeyService->savePreSaveRelations($object, $preSaveRelations);
             $object->save();
         } else {
-            $this->disableForeignKeysForTempKeys();
             $object->save();
-            $this->enableForeignKeysForTempKeys();
         }
+
+        $this->enableForeignKeysForTempKeys();
 
         $this->storageData->setEditId((int) $object->id);
 
